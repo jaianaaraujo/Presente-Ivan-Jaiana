@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jaiana & Ivan – Presente em Pix</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --olive:#556b2f;
+      --olive-600:#4e662c;
+      --gold:#c6a559;
+      --ink:#2b2b2b;
+      --bg:#ffffff;
+      --card:#f8f7f3;
+      --shadow: 0 10px 30px rgba(0,0,0,.06);
+      --radius: 20px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{
+      font-family:Montserrat, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      color:var(--ink);
+      background:var(--bg);
+    }
+    .frame{max-width:1100px;margin-inline:auto;padding:28px;}
+
+    /* HEADER */
+    header{
+      position:relative;
+      text-align:center;
+      padding:48px 20px 32px;
+      border-radius:var(--radius);
+      background:#fff;            /* fundo sólido garante contraste do texto */
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    /* Flores decorativas nas laterais como BACKGROUND via pseudo-elementos */
+    header::before,
+    header::after{
+      content:"";
+      position:absolute;
+      top:8px;
+      width:260px;
+      height:260px;
+      background-image:url('image.png');
+      background-repeat:no-repeat;
+      background-size:contain;
+      opacity:.28;                /* ajuste aqui se quiser mais/menos suave */
+      pointer-events:none;
+      z-index:0;
+    }
+    header::before{ left:-60px; transform:rotate(-10deg); }
+    header::after { right:-60px; transform:rotate(10deg); }
+
+    /* Conteúdo do header acima das flores */
+    .header-content{ position:relative; z-index:1; }
+
+    header .names{
+      font-family:"Great Vibes", cursive;
+      color:var(--olive);
+      font-size: clamp(42px, 6vw, 82px);
+      line-height:1;
+      margin:0 0 8px;
+    }
+    header .tag{
+      font-family:"Playfair Display", serif;
+      font-weight:600;
+      letter-spacing:.2em;
+      text-transform:uppercase;
+      font-size:clamp(12px, 1.6vw, 14px);
+      color:var(--gold);
+      margin-bottom:16px;
+    }
+    .phrase{
+      font-family:"Playfair Display", serif;
+      font-size:clamp(16px, 2.1vw, 20px);
+      max-width:850px;
+      margin:0 auto;
+      color:#3e3e3e;
+    }
+
+    /* Seção PIX */
+    .pix-section{padding:40px 0}
+    .grid{
+      display:grid;gap:24px;align-items:stretch;
+      grid-template-columns: 1fr; 
+    }
+    @media (min-width: 820px){
+      .grid{grid-template-columns: 1fr 1fr}
+    }
+    .card{
+      background:rgba(255,255,255,0.95);
+      border:1px solid #eee9dd;
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:24px;position:relative;overflow:hidden
+    }
+    .card h3{
+      font-family:"Playfair Display", serif; margin:0 0 4px; color:var(--olive); font-weight:700;
+      font-size: clamp(22px, 2.4vw, 26px);
+    }
+    .subtitle{color:#6b6b6b;margin:0 0 16px;font-size:14px}
+    .qr{
+      width:min(320px, 90%);aspect-ratio:1/1;background:#fff;border-radius:16px;margin:10px auto 16px;border:1px solid #e6e2d6;display:grid;place-items:center;overflow:hidden
+    }
+    .qr img{width:100%;height:100%;object-fit:contain}
+    .key{
+      display:flex;align-items:center;gap:10px;background:#fff;border:1px dashed var(--olive-600);border-radius:14px;padding:10px 12px;word-break:break-all
+    }
+    .key code{font-family:ui-monospace, monospace;font-size:13px;color:#2f3a1f}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    .btn{
+      appearance:none;border:0;cursor:pointer;border-radius:999px;padding:10px 16px;font-weight:600
+    }
+    .btn.copy{background:var(--olive);color:#fff}
+    .btn.copy:hover{filter:brightness(.95)}
+    .btn.alt{background:transparent;color:var(--olive);border:2px solid var(--olive)}
+    .ribbon{height:6px;border-radius:6px;background:linear-gradient(90deg, var(--gold) 0%, #f1e3b0 50%, var(--gold) 100%);margin:14px 0 10px}
+
+    .toast{position:fixed;inset:auto 0 22px;display:flex;justify-content:center;pointer-events:none}
+    .toast .bubble{background:var(--olive);color:#fff;padding:10px 14px;border-radius:999px;box-shadow:var(--shadow);opacity:0;transform:translateY(10px);transition:.25s}
+    .toast.show .bubble{opacity:1;transform:translateY(0)}
+
+    footer{padding:36px 12px 60px;text-align:center;color:#6b6b6b}
+    footer .when{font-family:"Playfair Display", serif;color:var(--olive)}
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <header aria-labelledby="title">
+      <div class="header-content">
+        <div class="tag">O Grande Dia está chegando</div>
+        <h1 class="names" id="title">Jaiana &amp; Ivan</h1>
+        <p class="phrase">O amor nos conduziu até aqui e a alegria transborda. Quem desejar, pode nos presentear via Pix para uma lua de mel ainda mais feliz. Cada gesto de carinho se transforma em memória.</p>
+      </div>
+    </header>
+
+    <section class="pix-section" aria-label="Presentes em Pix">
+      <div class="grid">
+        <article class="card" aria-labelledby="h-jai">
+          <h3 id="h-jai">Presente para Ivan & Jaiana</h3>
+          <p class="subtitle">Aponte a câmera para o QR Code ou copie a chave Pix - Jaiana.</p>
+          <div class="ribbon" aria-hidden="true"></div>
+          <div class="qr" aria-label="QR Code Pix da Jaiana">
+            <img src="img/qr-jaiana.png" alt="QR Code Pix – Jaiana">
+          </div>
+          <div class="key">
+            <code id="key-jai">03845746530</code>
+          </div>
+          <div class="actions">
+            <button class="btn copy" data-copy="key-jai">Copiar chave Pix</button>
+            <a class="btn alt" id="download-jai" href="#" download="qr-jaiana.png">Baixar QR</a>
+          </div>
+        </article>
+
+        <article class="card" aria-labelledby="h-ivan">
+          <h3 id="h-ivan">Presente para Ivan & Jaiana</h3>
+          <p class="subtitle">Aponte a câmera para o QR Code ou copie a chave Pix - Ivan.</p>
+          <div class="ribbon" aria-hidden="true"></div>
+          <div class="qr" aria-label="QR Code Pix do Ivan">
+            <img src="img/qr-ivan.png" alt="QR Code Pix – Ivan">
+          </div>
+          <div class="key">
+            <code id="key-ivan">05333425540</code>
+          </div>
+          <div class="actions">
+            <button class="btn copy" data-copy="key-ivan">Copiar chave Pix</button>
+            <a class="btn alt" id="download-ivan" href="#" download="qr-ivan.png">Baixar QR</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <div class="when">15 • janeiro • 2026 • Salvador</div>
+      <div>Com carinho, Ivan &amp; Jaiana</div>
+    </footer>
+  </div>
+
+  <div class="toast" aria-live="polite" aria-atomic="true">
+    <div class="bubble" id="toast">Chave copiada!</div>
+  </div>
+
+  <script>
+    const PIX_JAIANA = "03845746530";
+    const PIX_IVAN   = "05333425540";
+
+    document.getElementById('key-jai').textContent  = PIX_JAIANA;
+    document.getElementById('key-ivan').textContent = PIX_IVAN;
+
+    const toastWrap = document.querySelector('.toast');
+    const toastMsg  = document.getElementById('toast');
+
+    function showToast(msg){
+      toastMsg.textContent = msg || 'Chave copiada!';
+      toastWrap.classList.add('show');
+      setTimeout(()=> toastWrap.classList.remove('show'), 1600);
+    }
+
+    document.querySelectorAll('button.btn.copy').forEach(btn=>{
+      btn.addEventListener('click', async ()=>{
+        const id = btn.getAttribute('data-copy');
+        const text = document.getElementById(id).textContent.trim();
+        try{
+          await navigator.clipboard.writeText(text);
+          showToast('Chave copiada!');
+        }catch(e){
+          showToast('Não foi possível copiar');
+        }
+      })
+    })
+
+    document.getElementById('download-jai').href = 'img/qr-jaiana.png';
+    document.getElementById('download-ivan').href = 'img/qr-ivan.png';
+  </script>
+</body>
+</html>
